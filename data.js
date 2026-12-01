@@ -1,7 +1,7 @@
 // All content for yusufisworking.com lives here. Edit this file, not the markup.
 window.SITE = {
   name: 'YUSUF',
-  tagline: 'pick a door',
+  tagline: 'filmmaker · editor · music',
 
   links: {
     films: 'https://films.yusufisworking.com',
@@ -13,23 +13,23 @@ window.SITE = {
     x: 'https://twitter.com/FilmsYusuf'
   },
 
-  // Quiet background texture that loops after the dial-up sound (volume 0–1)
+  // Quiet background texture that loops after the first click (volume 0–1)
   ambience: { src: 'assets/audio/ambience.mp3', volume: 0.22 },
 
-  // The three big doors in the main window
+  // The three doors
   doors: [
-    { id: 'films', title: 'FILMMAKING PORTFOLIO', sub: '7 short films', screen: ['#0E4A1E', '#031A08'], glow: 'rgba(61,255,122,.75)' },
-    { id: 'edit', title: 'YOUTUBE EDITING PORTFOLIO', sub: '60M+ views', screen: ['#1A3FB0', '#000060'], glow: 'rgba(80,170,255,.85)' },
-    { id: 'music', title: 'MUSIC (LOCKED)', titleUnlocked: 'MUSIC', sub: 'beat the game to get in', subUnlocked: 'yofe_ unlocked', screen: ['#4A1E6A', '#12061E'], glow: 'rgba(201,123,232,.85)' }
+    { id: 'films', title: 'Films', sub: '7 short films', tint: '#3DFF7A' },
+    { id: 'edit', title: 'Editing', sub: '60M+ views on YouTube', tint: '#5AA8FF' },
+    { id: 'music', title: 'Music', sub: 'locked · play to unlock', subUnlocked: 'yofe_ · unlocked', tint: '#C97BE8' }
   ],
 
-  // Loader shown for ~2.8s before redirecting
+  // Short fade shown before going to films / editing
   transitions: {
-    films: { file: 'films.exe', url: 'films.yusufisworking.com', blocks: '#031A08', bar: '#3DFF7A' },
-    edit: { file: 'editing.exe', url: 'edit.yusufisworking.com', blocks: '#000080', bar: '#1084D0' }
+    films: { label: 'opening films', color: '#031A08' },
+    edit: { label: 'opening editing', color: '#0A246A' }
   },
 
-  // demo_beats.tape — unlocked by tape_align.exe
+  // demo beats — unlocked by the tape game
   demoTape: {
     title: 'year old demo beats',
     sub: 'yofe_ · side A · 4 demos',
@@ -41,7 +41,7 @@ window.SITE = {
     ]
   },
 
-  // by_the_lake.exe — unlocked by the two-level lake game
+  // by the lake — unlocked by the two-level lake game
   unreleased: {
     title: 'by the lake',
     tag: 'UNRELEASED',

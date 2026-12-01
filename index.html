@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yusuf — films, editing, music</title>
 <meta name="description" content="Yusuf. Filmmaking, YouTube editing and music. Pick a door.">
-<meta name="theme-color" content="#0A246A">
+<meta name="theme-color" content="#2A5CD8">
 <meta property="og:title" content="YUSUF — pick a door">
 <meta property="og:description" content="Filmmaking, YouTube editing and music.">
 <meta property="og:type" content="website">
@@ -16,270 +16,216 @@
 <script src="app.js" defer></script>
 </head>
 <body>
-<div class="desk sky" id="desk">
+<div class="bg sky" aria-hidden="true"></div>
 
-  <!-- pixel eye in the clouds -->
-  <div class="skyeye-wrap" id="skyeyeWrap" aria-hidden="true">
-    <svg class="skyeye" width="200" height="100" viewBox="0 0 16 8" shape-rendering="crispEdges"><g data-ico="eye"></g><g class="iris" data-ico="iris"></g></svg>
+<button class="sound" id="mute" data-act="mute" aria-label="Sound on, turn off">
+  <svg width="22" height="22" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 3h2v2h-2zM2 2h1v4h-1zM3 1h1v6h-1z" fill="currentColor"/><path id="muteP" d="M5 2h1v1h-1zM6 3h1v2h-1zM5 5h1v1h-1z" fill="currentColor"/></svg>
+</button>
+
+<main class="wrap">
+  <header class="hero">
+    <h1 id="siteName">YUSUF</h1>
+    <p class="tagline" id="tagline">filmmaker · editor · music</p>
+  </header>
+
+  <nav class="doors" aria-label="Pick a door">
+    <a class="door" id="door-films" href="https://films.yusufisworking.com" data-act="films">
+      <span class="d-icon"><svg width="56" height="56" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" data-ico="folder"></svg></span>
+      <span class="d-title">Films</span>
+      <span class="d-sub">7 short films</span>
+      <span class="d-go">open →</span>
+    </a>
+    <a class="door" id="door-edit" href="https://edit.yusufisworking.com" data-act="edit">
+      <span class="d-icon"><svg width="56" height="56" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" data-ico="folder"></svg></span>
+      <span class="d-title">Editing</span>
+      <span class="d-sub">60M+ views on YouTube</span>
+      <span class="d-go">open →</span>
+    </a>
+    <button class="door" id="door-music" data-act="game">
+      <span class="d-icon"><svg width="56" height="56" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" data-ico="folder"></svg><svg class="d-lock" id="musicLock" width="22" height="22" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" data-ico="lock"></svg></span>
+      <span class="d-title">Music</span>
+      <span class="d-sub">locked · play to unlock</span>
+      <span class="d-go">play →</span>
+    </button>
+  </nav>
+
+  <div class="extras">
+    <button class="pill" data-act="tape"><svg width="22" height="22" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" data-ico="tape"></svg>demo beats</button>
+    <button class="pill" data-act="lake"><span class="btlcover pill-cover" aria-hidden="true"></span>by the lake</button>
+    <button class="pill" data-act="contact"><svg width="22" height="22" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" data-ico="mail"></svg>book a call</button>
   </div>
 
-  <!-- desktop icons -->
-  <div class="icons">
-    <a class="ico" href="https://films.yusufisworking.com" data-act="films"><svg width="48" height="48" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" data-ico="folder"></svg><span class="lbl">Films</span></a>
-    <a class="ico" href="https://edit.yusufisworking.com" data-act="edit"><svg width="48" height="48" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" data-ico="folder"></svg><span class="lbl">Editing</span></a>
-    <button class="ico" data-act="game"><svg width="48" height="48" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" data-ico="folder"></svg><span class="lbl">yofe_</span></button>
-    <button class="ico" data-act="tape"><svg width="48" height="48" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" data-ico="tape"></svg><span class="lbl">demo beats</span></button>
-    <button class="ico" data-act="lake"><span class="btlcover ico-cover" aria-hidden="true"></span><span class="lbl">by the lake</span></button>
-    <button class="ico" data-act="contact"><svg width="48" height="48" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" data-ico="mail"></svg><span class="lbl">Contact</span></button>
+  <footer class="foot">
+    <a href="https://www.instagram.com/yusufosakaa/" data-link="instagram" target="_blank" rel="noopener">Instagram</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://twitter.com/FilmsYusuf" data-link="x" target="_blank" rel="noopener">X</a>
+    <span aria-hidden="true" id="footMailSep" hidden>·</span>
+    <a id="footEmail" href="#" hidden>email</a>
+  </footer>
+</main>
+
+<!-- modals -->
+<div class="scrim" id="scrim" data-act="close-top" hidden></div>
+
+<!-- demo beats -->
+<section class="modal" id="w-tape" data-win="tape" role="dialog" aria-label="demo beats" hidden>
+  <div class="mhead"><span class="mtitle">demo beats</span><button class="mclose" data-act="close" data-win="tape" aria-label="Close">×</button></div>
+  <div class="tp">
+    <div class="tp-gloss" aria-hidden="true"></div>
+    <div class="tp-head">
+      <div class="tp-names"><span class="tp-title" id="tapeTitle">year old demo beats</span><span class="tp-sub" id="tapeSub">yofe_ · side A · 4 demos</span></div>
+      <span class="tp-badge" id="tapeBadge">LOCKED</span>
+    </div>
+    <div class="tp-deck">
+      <svg class="cass" width="300" height="190" viewBox="0 0 300 190" role="img" aria-label="Clear cassette: year old demo beats">
+        <defs>
+          <clipPath id="tapewin"><rect x="78" y="64" width="144" height="42" rx="3"/></clipPath>
+          <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(220,238,255,.34)"/><stop offset=".5" stop-color="rgba(150,200,255,.14)"/><stop offset="1" stop-color="rgba(210,235,255,.28)"/></linearGradient>
+          <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.55)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/></linearGradient>
+        </defs>
+        <rect x="1" y="1" width="298" height="188" rx="12" fill="url(#shell)" stroke="rgba(255,255,255,.8)" stroke-width="1.5"/>
+        <rect x="7" y="7" width="286" height="176" rx="8" fill="none" stroke="rgba(255,255,255,.22)"/>
+        <path d="M58 180 L40 160 L40 130 M242 180 L260 160 L260 130" fill="none" stroke="#3A2416" stroke-width="2" opacity=".85"/>
+        <path d="M84 176 H216" stroke="#3A2416" stroke-width="2" opacity=".85"/>
+        <g fill="rgba(235,242,252,.85)" stroke="rgba(0,0,0,.35)"><circle cx="15" cy="15" r="5"/><circle cx="285" cy="15" r="5"/><circle cx="15" cy="175" r="5"/><circle cx="285" cy="175" r="5"/><circle cx="150" cy="177" r="5"/></g>
+        <rect x="26" y="20" width="248" height="102" rx="5" fill="rgba(255,255,255,.8)"/>
+        <rect x="26" y="20" width="248" height="15" rx="5" fill="rgba(201,123,232,.85)"/>
+        <rect x="26" y="110" width="248" height="12" fill="rgba(61,255,122,.7)"/>
+        <text x="36" y="31" font-family="Times New Roman, Times, serif" font-size="11" fill="#1A0A2A" letter-spacing="1">SIDE A · yofe_</text>
+        <text x="236" y="31" font-family="Times New Roman, Times, serif" font-size="11" fill="#1A0A2A">C-90</text>
+        <text x="36" y="55" font-family="Times New Roman, Times, serif" font-size="20" font-style="italic" fill="#14142A">year old demo beats</text>
+        <rect x="78" y="64" width="144" height="42" rx="3" fill="rgba(4,10,22,.55)" stroke="rgba(255,255,255,.55)"/>
+        <g clip-path="url(#tapewin)">
+          <circle id="reelL" cx="108" cy="85" r="23" fill="#3A2416" opacity=".92"/>
+          <circle id="reelR" cx="192" cy="85" r="9" fill="#3A2416" opacity=".92"/>
+        </g>
+        <g class="hub twitch"><circle cx="108" cy="85" r="9" fill="#F4F8FF"/><circle cx="108" cy="85" r="4" fill="#0B1630"/><rect x="106.5" y="76" width="3" height="5" fill="#0B1630"/><rect x="106.5" y="89" width="3" height="5" fill="#0B1630"/><rect x="99" y="83.5" width="5" height="3" fill="#0B1630"/><rect x="112" y="83.5" width="5" height="3" fill="#0B1630"/></g>
+        <g class="hub twitch"><circle cx="192" cy="85" r="9" fill="#F4F8FF"/><circle cx="192" cy="85" r="4" fill="#0B1630"/><rect x="190.5" y="76" width="3" height="5" fill="#0B1630"/><rect x="190.5" y="89" width="3" height="5" fill="#0B1630"/><rect x="183" y="83.5" width="5" height="3" fill="#0B1630"/><rect x="196" y="83.5" width="5" height="3" fill="#0B1630"/></g>
+        <path d="M68 189 L84 148 H216 L232 189" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.5)"/>
+        <g fill="rgba(4,10,22,.7)" stroke="rgba(255,255,255,.35)"><rect x="104" y="160" width="12" height="12" rx="2"/><rect x="184" y="160" width="12" height="12" rx="2"/></g>
+        <path d="M12 3 H200 L120 70 H12 Q3 70 3 60 V12 Q3 3 12 3 Z" fill="url(#gloss)" opacity=".55"/>
+      </svg>
+      <div class="tp-lock" id="tapeLock"><svg width="20" height="20" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" data-ico="lock"></svg>LOCKED</div>
+    </div>
+    <div class="tp-bar">
+      <button class="orb sm" data-act="tape-prev" aria-label="Previous">⏮</button>
+      <button class="orb big" id="tapePP" data-act="tape-toggle" aria-label="Locked, play to unlock">🔒</button>
+      <button class="orb sm" data-act="tape-next" aria-label="Next">⏭</button>
+      <div class="tp-seek" id="tapeSeekWrap" hidden>
+        <div class="seek" id="tapeSeek"><div class="seek-fill" id="tapeProg"></div></div>
+        <span class="ptime" id="tapeTime">0:00</span>
+      </div>
+      <button class="btn tp-unlock" id="tapeUnlock" data-act="tapegame">Unlock · align the tape</button>
+    </div>
+    <div class="tp-list" role="list" id="trackList"></div>
   </div>
+</section>
 
-  <!-- glass gadgets -->
-  <div class="gadget g-clock">
-    <div class="clock" id="clock" aria-label="Clock" role="img">
-      <span class="hand hh" id="hh"></span>
-      <span class="hand hm" id="hm"></span>
-      <span class="hand hs" id="hs"></span>
-      <span class="hub"></span>
+<!-- contact -->
+<section class="modal" id="w-contact" data-win="contact" role="dialog" aria-label="Book a call" hidden>
+  <div class="mhead"><span class="mtitle">book a call</span><button class="mclose" data-act="close" data-win="contact" aria-label="Close">×</button></div>
+  <div class="mbody ct">
+    <p class="ct-s">15 minutes. Films, editing or music.</p>
+    <a class="btn btn-green ct-cal" href="https://calendly.com/yusufosaka/yusuf-meeting" data-link="calendly" target="_blank" rel="noopener">Pick a time on Calendly</a>
+    <div class="ct-links">
+      <a id="ctEmail" href="#" hidden><span></span></a>
+      <a id="ctIg" href="https://www.instagram.com/yusufosakaa/" data-link="instagram" target="_blank" rel="noopener">Instagram <span>@yusufosakaa</span></a>
+      <a id="ctX" href="https://twitter.com/FilmsYusuf" data-link="x" target="_blank" rel="noopener">X <span>@FilmsYusuf</span></a>
     </div>
   </div>
-  <div class="gadget g-meter">
-    <div class="g-lbl">VIEWS METER</div>
-    <svg width="140" height="78" viewBox="0 0 140 78" aria-hidden="true"><path d="M10 72 A60 60 0 0 1 130 72" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="10"/><path d="M10 72 A60 60 0 0 1 120 38" fill="none" stroke="#3DFF7A" stroke-width="10"/><line id="needle" x1="70" y1="72" x2="53.3" y2="20.6" stroke="#E0563A" stroke-width="4"/><rect x="64" y="66" width="12" height="12" fill="#0A246A"/></svg>
-    <div class="g-num">60M+</div>
+</section>
+
+<!-- music unlock game -->
+<section class="modal" id="w-game" data-win="game" role="dialog" aria-label="Unlock the music" hidden>
+  <div class="mhead"><span class="mtitle">unlock the music</span><button class="mclose" data-act="close" data-win="game" aria-label="Close">×</button></div>
+  <div class="mbody gm">
+    <div class="gm-hint">Catch 10 notes, dodge the static.</div>
+    <div class="stage cg-stage" id="cgStage">
+      <div id="cgItems"></div>
+      <svg class="cg-player" id="cgPlayer" viewBox="0 0 16 10" shape-rendering="crispEdges" aria-hidden="true" data-ico="player"></svg>
+      <div class="ov" id="cgOv">
+        <div class="ov-t" id="cgOvT">yofe_ is locked</div>
+        <div class="ov-s" id="cgOvS">Move the cassette. Catch 10 notes, dodge the static.</div>
+        <button class="btn" id="cgOvB" data-act="cg-start">Start</button>
+        <a class="btn btn-green" id="cgOvLink" href="https://music.yusufisworking.com" data-link="music" target="_blank" rel="noopener" hidden>Open yofe_ →</a>
+      </div>
+    </div>
+    <div class="gm-foot">
+      <div class="hearts" id="cgHearts"></div>
+      <div class="pbar"><div class="pbar-fill" id="cgPct"></div><span class="pbar-t" id="cgTxt">0/10</span></div>
+      <button class="btn arrow" data-act="cg-left" aria-label="Move left">◀</button>
+      <button class="btn arrow" data-act="cg-right" aria-label="Move right">▶</button>
+    </div>
   </div>
+</section>
 
-  <!-- MAIN WINDOW -->
-  <section class="aero win win-main spawn boot" id="w-main" data-win="main" aria-label="yusufisworking.com">
-    <div class="atb"><span>yusufisworking.com</span><span class="abtns"><span class="abtn">_</span><span class="abtn">□</span><button class="abtn aclose" data-act="close" data-win="main" aria-label="Close">×</button></span></div>
-    <div class="pane main-pane">
-      <div class="hero">
-        <h1 id="siteName">YUSUF</h1>
-        <div class="tagline" id="tagline">pick a door</div>
-      </div>
-      <div class="doors">
-        <a class="card cf" id="door-films" href="https://films.yusufisworking.com" data-act="films">
-          <span class="screen"><svg class="bob" width="112" height="112" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" data-ico="folder"></svg></span>
-          <span class="ctitle">FILMMAKING PORTFOLIO</span>
-          <span class="csub">7 short films</span>
-          <span class="go">OPEN ▶</span>
-        </a>
-        <a class="card ce" id="door-edit" href="https://edit.yusufisworking.com" data-act="edit">
-          <span class="screen"><svg class="bob" width="112" height="112" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" data-ico="folder" style="animation-delay:-.5s"></svg></span>
-          <span class="ctitle">YOUTUBE EDITING PORTFOLIO</span>
-          <span class="csub">60M+ views</span>
-          <span class="go">OPEN ▶</span>
-        </a>
-        <button class="card cm" id="door-music" data-act="game">
-          <span class="screen"><svg class="bob" width="112" height="112" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" data-ico="folder" style="animation-delay:-1s"></svg><svg class="door-lock" id="musicLock" width="44" height="44" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" data-ico="lock"></svg></span>
-          <span class="ctitle">MUSIC (LOCKED)</span>
-          <span class="csub">beat the game to get in</span>
-          <span class="go">PLAY TO UNLOCK ▶</span>
-        </button>
-      </div>
-      <button class="gbtn call" data-act="contact">✉ book a call</button>
-
-      <!-- phone-only compact rows -->
-      <div class="mrows">
-        <button class="mrow" data-act="tape"><svg width="40" height="40" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" data-ico="tape"></svg><span class="mrow-t"><span>demo beats</span><span class="mrow-s">year old demos · locked tape</span></span><span class="mrow-go">▶</span></button>
-        <button class="mrow" data-act="lake"><span class="btlcover mrow-cover" aria-hidden="true"></span><span class="mrow-t"><span>by the lake</span><span class="mrow-s">unreleased</span></span><span class="mrow-go">▶</span></button>
-        <button class="mrow" data-act="contact"><svg width="40" height="40" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" data-ico="mail"></svg><span class="mrow-t"><span>contact.exe</span><span class="mrow-s">book a call</span></span><span class="mrow-go">▶</span></button>
+<!-- tape unlock game -->
+<section class="modal" id="w-tg" data-win="tg" role="dialog" aria-label="Unlock the tape" hidden>
+  <div class="mhead"><span class="mtitle">unlock the tape</span><button class="mclose" data-act="close" data-win="tg" aria-label="Close">×</button></div>
+  <div class="mbody gm">
+    <div class="gm-hint">Stop the head in the green, 3 times in a row.</div>
+    <div class="tg-screen">
+      <span class="tg-words" id="tgWords">year old demo beats</span>
+      <div class="tg-noise" id="tgNoise" aria-hidden="true"></div>
+      <div class="tg-band" id="tgBand" aria-hidden="true"></div>
+      <div class="ov tg-ov" id="tgOv">
+        <div class="ov-t" id="tgOvT">tape is locked</div>
+        <div class="ov-s" id="tgOvS">Stop the head inside the green. 3 in a row.</div>
+        <button class="btn" id="tgOvB" data-act="tg-start">Start</button>
+        <button class="btn btn-green" id="tgOvPlay" data-act="play-first" hidden>▶ Play the tape</button>
       </div>
     </div>
-  </section>
-
-  <!-- demo_beats.tape -->
-  <section class="aero win" id="w-tape" data-win="tape" aria-label="demo beats player" hidden>
-    <div class="atb"><span>demo_beats.tape</span><span class="abtns"><span class="abtn">_</span><button class="abtn aclose" data-act="close" data-win="tape" aria-label="Close">×</button></span></div>
-    <div class="tp">
-      <div class="tp-gloss" aria-hidden="true"></div>
-      <div class="tp-head">
-        <div class="tp-names"><span class="tp-title" id="tapeTitle">year old demo beats</span><span class="tp-sub" id="tapeSub">yofe_ · side A · 4 demos</span></div>
-        <span class="tp-badge" id="tapeBadge">LOCKED</span>
-      </div>
-      <div class="tp-deck">
-        <svg class="cass" width="300" height="190" viewBox="0 0 300 190" role="img" aria-label="Clear cassette: year old demo beats">
-          <defs>
-            <clipPath id="tapewin"><rect x="78" y="64" width="144" height="42" rx="3"/></clipPath>
-            <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(220,238,255,.34)"/><stop offset=".5" stop-color="rgba(150,200,255,.14)"/><stop offset="1" stop-color="rgba(210,235,255,.28)"/></linearGradient>
-            <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.55)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/></linearGradient>
-          </defs>
-          <rect x="1" y="1" width="298" height="188" rx="12" fill="url(#shell)" stroke="rgba(255,255,255,.8)" stroke-width="1.5"/>
-          <rect x="7" y="7" width="286" height="176" rx="8" fill="none" stroke="rgba(255,255,255,.22)"/>
-          <path d="M58 180 L40 160 L40 130 M242 180 L260 160 L260 130" fill="none" stroke="#3A2416" stroke-width="2" opacity=".85"/>
-          <path d="M84 176 H216" stroke="#3A2416" stroke-width="2" opacity=".85"/>
-          <g fill="rgba(235,242,252,.85)" stroke="rgba(0,0,0,.35)"><circle cx="15" cy="15" r="5"/><circle cx="285" cy="15" r="5"/><circle cx="15" cy="175" r="5"/><circle cx="285" cy="175" r="5"/><circle cx="150" cy="177" r="5"/></g>
-          <rect x="26" y="20" width="248" height="102" rx="5" fill="rgba(255,255,255,.8)"/>
-          <rect x="26" y="20" width="248" height="15" rx="5" fill="rgba(201,123,232,.85)"/>
-          <rect x="26" y="110" width="248" height="12" fill="rgba(61,255,122,.7)"/>
-          <text x="36" y="31" font-family="Times New Roman, Times, serif" font-size="11" fill="#1A0A2A" letter-spacing="1">SIDE A · yofe_</text>
-          <text x="236" y="31" font-family="Times New Roman, Times, serif" font-size="11" fill="#1A0A2A">C-90</text>
-          <text x="36" y="55" font-family="Times New Roman, Times, serif" font-size="20" font-style="italic" fill="#14142A">year old demo beats</text>
-          <rect x="78" y="64" width="144" height="42" rx="3" fill="rgba(4,10,22,.55)" stroke="rgba(255,255,255,.55)"/>
-          <g clip-path="url(#tapewin)">
-            <circle id="reelL" cx="108" cy="85" r="23" fill="#3A2416" opacity=".92"/>
-            <circle id="reelR" cx="192" cy="85" r="9" fill="#3A2416" opacity=".92"/>
-          </g>
-          <g class="hub twitch"><circle cx="108" cy="85" r="9" fill="#F4F8FF"/><circle cx="108" cy="85" r="4" fill="#0B1630"/><rect x="106.5" y="76" width="3" height="5" fill="#0B1630"/><rect x="106.5" y="89" width="3" height="5" fill="#0B1630"/><rect x="99" y="83.5" width="5" height="3" fill="#0B1630"/><rect x="112" y="83.5" width="5" height="3" fill="#0B1630"/></g>
-          <g class="hub twitch"><circle cx="192" cy="85" r="9" fill="#F4F8FF"/><circle cx="192" cy="85" r="4" fill="#0B1630"/><rect x="190.5" y="76" width="3" height="5" fill="#0B1630"/><rect x="190.5" y="89" width="3" height="5" fill="#0B1630"/><rect x="183" y="83.5" width="5" height="3" fill="#0B1630"/><rect x="196" y="83.5" width="5" height="3" fill="#0B1630"/></g>
-          <path d="M68 189 L84 148 H216 L232 189" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.5)"/>
-          <g fill="rgba(4,10,22,.7)" stroke="rgba(255,255,255,.35)"><rect x="104" y="160" width="12" height="12" rx="2"/><rect x="184" y="160" width="12" height="12" rx="2"/></g>
-          <path d="M12 3 H200 L120 70 H12 Q3 70 3 60 V12 Q3 3 12 3 Z" fill="url(#gloss)" opacity=".55"/>
-        </svg>
-        <div class="tp-lock" id="tapeLock"><svg width="20" height="20" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" data-ico="lock"></svg>LOCKED</div>
-      </div>
-      <div class="tp-bar">
-        <button class="orb sm" data-act="tape-prev" aria-label="Previous">⏮</button>
-        <button class="orb big" id="tapePP" data-act="tape-toggle" aria-label="Locked, play to unlock">🔒</button>
-        <button class="orb sm" data-act="tape-next" aria-label="Next">⏭</button>
-        <div class="tp-seek" id="tapeSeekWrap" hidden>
-          <div class="seek" id="tapeSeek"><div class="seek-fill" id="tapeProg"></div></div>
-          <span class="ptime" id="tapeTime">0:00</span>
-        </div>
-        <button class="gbtn tp-unlock" id="tapeUnlock" data-act="tapegame">Unlock · align the tape ▶</button>
-      </div>
-      <div class="tp-list" role="list" id="trackList"></div>
+    <div class="tg-bar" id="tgBar" data-act="tg-stop">
+      <div class="tg-zone" id="tgZone"></div>
+      <svg class="tg-head" id="tgHead" width="14" height="34" viewBox="0 0 7 17" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h7v1h-1v1h-1v1h-1v14h-1v-14h-1v-1h-1v-1h-1z" fill="#0A246A"/></svg>
     </div>
-  </section>
-
-  <!-- contact.exe -->
-  <section class="aero win" id="w-contact" data-win="contact" aria-label="Contact" hidden>
-    <div class="atb"><span>contact.exe</span><span class="abtns"><span class="abtn">_</span><button class="abtn aclose" data-act="close" data-win="contact" aria-label="Close">×</button></span></div>
-    <div class="pane ct-pane">
-      <div class="ct-head"><svg width="56" height="56" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" data-ico="mail"></svg><div class="ct-txt"><span class="ct-t">BOOK A CALL</span><span class="ct-s">15 minutes. Films, editing or music.</span></div></div>
-      <a class="gbtn ct-cal" href="https://calendly.com/yusufosaka/yusuf-meeting" data-link="calendly" data-act="ring" target="_blank" rel="noopener">▶ OPEN CALENDLY</a>
-      <div class="ct-links">
-        <a id="ctEmail" href="#" hidden>✉ <span></span></a>
-        <a id="ctIg" href="https://instagram.com/yusuf_is_working" data-link="instagram" target="_blank" rel="noopener">◎ <span>@yusuf_is_working</span></a>
-        <a id="ctX" href="https://twitter.com/FilmsYusuf" data-link="x" target="_blank" rel="noopener">✕ <span>@FilmsYusuf</span></a>
-      </div>
+    <div class="tg-foot">
+      <div class="tg-dots" id="tgDots"><span></span><span></span><span></span></div>
+      <span class="tg-streak" id="tgStreak">0/3</span>
+      <button class="btn tg-stop" data-act="tg-stop">■ Stop</button>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- yofe_unlock.exe -->
-  <section class="aero win" id="w-game" data-win="game" aria-label="yofe unlock game" hidden>
-    <div class="atb"><span>yofe_unlock.exe</span><span class="abtns"><span class="abtn">_</span><button class="abtn aclose" data-act="close" data-win="game" aria-label="Close">×</button></span></div>
-    <div class="pane gm-pane">
-      <div class="gm-hint">CATCH 10 NOTES · DODGE THE STATIC</div>
-      <div class="stage cg-stage" id="cgStage">
-        <div id="cgItems"></div>
-        <svg class="cg-player" id="cgPlayer" viewBox="0 0 16 10" shape-rendering="crispEdges" aria-hidden="true" data-ico="player"></svg>
-        <div class="ov" id="cgOv">
-          <div class="ov-t" id="cgOvT">yofe_ IS LOCKED</div>
-          <div class="ov-s" id="cgOvS">Move the cassette. Catch 10 notes, dodge the static.</div>
-          <button class="gbtn" id="cgOvB" data-act="cg-start">START</button>
-          <a class="gbtn" id="cgOvLink" href="https://music.yusufisworking.com" data-link="music" target="_blank" rel="noopener" hidden>Open yofe_ ▶</a>
-        </div>
-      </div>
-      <div class="gm-foot">
-        <div class="hearts" id="cgHearts"></div>
-        <div class="pbar"><div class="pbar-fill" id="cgPct"></div><span class="pbar-t" id="cgTxt">UNLOCKING 0/10</span></div>
-        <button class="gbtn arrow" data-act="cg-left" aria-label="Move left">◀</button>
-        <button class="gbtn arrow" data-act="cg-right" aria-label="Move right">▶</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- tape_align.exe -->
-  <section class="aero win" id="w-tg" data-win="tg" aria-label="Tape alignment game" hidden>
-    <div class="atb"><span>tape_align.exe</span><span class="abtns"><span class="abtn">_</span><button class="abtn aclose" data-act="close" data-win="tg" aria-label="Close">×</button></span></div>
-    <div class="pane gm-pane">
-      <div class="gm-hint">STOP THE HEAD IN THE GREEN · 3 IN A ROW</div>
-      <div class="tg-screen">
-        <span class="tg-words" id="tgWords">year old demo beats</span>
-        <div class="tg-noise" id="tgNoise" aria-hidden="true"></div>
-        <div class="tg-band" id="tgBand" aria-hidden="true"></div>
-        <div class="ov tg-ov" id="tgOv">
-          <div class="ov-t" id="tgOvT">TAPE IS LOCKED</div>
-          <div class="ov-s" id="tgOvS">Stop the head inside the green. 3 in a row.</div>
-          <button class="gbtn" id="tgOvB" data-act="tg-start">START</button>
-          <button class="gbtn" id="tgOvPlay" data-act="play-first" hidden>▶ Play the tape</button>
-        </div>
-      </div>
-      <div class="tg-bar" id="tgBar" data-act="tg-stop">
-        <div class="tg-zone" id="tgZone"></div>
-        <svg class="tg-head" id="tgHead" width="14" height="34" viewBox="0 0 7 17" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h7v1h-1v1h-1v1h-1v14h-1v-14h-1v-1h-1v-1h-1z" fill="#0A246A"/></svg>
-      </div>
-      <div class="tg-foot">
-        <div class="tg-dots" id="tgDots"><span></span><span></span><span></span></div>
-        <span class="tg-streak" id="tgStreak">TRACKING 0/3</span>
-        <button class="gbtn tg-stop" data-act="tg-stop">■ STOP</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- by_the_lake.exe -->
-  <section class="aero win" id="w-lake" data-win="lake" aria-label="by the lake, unreleased" hidden>
-    <div class="atb"><span>by_the_lake.exe</span><span class="abtns"><span class="abtn">_</span><button class="abtn aclose" data-act="close" data-win="lake" aria-label="Close">×</button></span></div>
-    <div class="pane lk-pane">
-      <div class="lk-head">
-        <div class="btlcover lk-cover" id="lakeCover" role="img" aria-label="by the lake cover"></div>
-        <div class="lk-info">
-          <span class="lk-tag" id="lakeTag">UNRELEASED</span>
-          <span class="lk-title" id="lakeTitle">by the lake</span>
-          <span class="lk-sub" id="lakeSub">yofe_ · not out anywhere yet</span>
-          <span class="lk-status" id="lakeStatus">LOCKED · LEVEL 1 OF 2</span>
-          <div class="lk-player" id="lakePlayer" hidden>
-            <div class="eq" id="eq" aria-hidden="true"></div>
-            <div class="lk-ctrl">
-              <button class="gbtn lk-pp" id="songPP" data-act="song-toggle" aria-label="Play">▶</button>
-              <div class="seek lk-seek" id="songSeek"><div class="seek-fill lk-fill" id="songProg"></div></div>
-              <span class="lk-time" id="songTime">0:00</span>
-            </div>
+<!-- by the lake -->
+<section class="modal" id="w-lake" data-win="lake" role="dialog" aria-label="by the lake, unreleased" hidden>
+  <div class="mhead"><span class="mtitle">by the lake</span><button class="mclose" data-act="close" data-win="lake" aria-label="Close">×</button></div>
+  <div class="mbody lk">
+    <div class="lk-head">
+      <div class="btlcover lk-cover" id="lakeCover" role="img" aria-label="by the lake cover"></div>
+      <div class="lk-info">
+        <span class="lk-tag" id="lakeTag">UNRELEASED</span>
+        <span class="lk-title" id="lakeTitle">by the lake</span>
+        <span class="lk-sub" id="lakeSub">yofe_ · not out anywhere yet</span>
+        <span class="lk-status" id="lakeStatus">locked · level 1 of 2</span>
+        <div class="lk-player" id="lakePlayer" hidden>
+          <div class="eq" id="eq" aria-hidden="true"></div>
+          <div class="lk-ctrl">
+            <button class="btn lk-pp" id="songPP" data-act="song-toggle" aria-label="Play">▶</button>
+            <div class="seek lk-seek" id="songSeek"><div class="seek-fill lk-fill" id="songProg"></div></div>
+            <span class="lk-time" id="songTime">0:00</span>
           </div>
         </div>
       </div>
-      <div class="stage lk-stage" id="lakeStage">
-        <div class="lk-water" aria-hidden="true"></div>
-        <div id="lakeItems"></div>
-        <div class="lk-hud"><span id="lakeLvl">LEVEL 1</span><span class="lk-hearts" id="lakeHearts" hidden></span><span id="lakeCount">0/8</span></div>
-        <div class="lk-timer" id="lakeTimer" aria-hidden="true"></div>
-        <div class="ov lk-ov" id="lakeOv">
-          <div class="ov-t" id="lakeOvT">LOCKED</div>
-          <div class="ov-s" id="lakeOvS">Two levels. Catch the lights on the lake before they go out.</div>
-          <button class="gbtn" id="lakeOvB" data-act="lake-go">LEVEL 1 ▶</button>
-        </div>
+    </div>
+    <div class="stage lk-stage" id="lakeStage">
+      <div class="lk-water" aria-hidden="true"></div>
+      <div id="lakeItems"></div>
+      <div class="lk-hud"><span id="lakeLvl">LEVEL 1</span><span class="lk-hearts" id="lakeHearts" hidden></span><span id="lakeCount">0/8</span></div>
+      <div class="lk-timer" id="lakeTimer" aria-hidden="true"></div>
+      <div class="ov lk-ov" id="lakeOv">
+        <div class="ov-t" id="lakeOvT">locked</div>
+        <div class="ov-s" id="lakeOvS">Two levels. Catch the lights on the lake before they go out.</div>
+        <button class="btn" id="lakeOvB" data-act="lake-go">Level 1 →</button>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- start menu -->
-  <div class="start-back" id="startBack" hidden></div>
-  <nav class="aero start spawn" id="start" aria-label="Start menu" hidden>
-    <div class="st-user"><span class="st-avatar">Y</span><span class="st-name">YUSUF</span></div>
-    <div class="st-cols">
-      <div class="pane st-apps" id="startApps"></div>
-      <div class="st-links">
-        <a class="sml" href="https://instagram.com/yusuf_is_working" data-link="instagram" target="_blank" rel="noopener">Instagram</a>
-        <a class="sml" href="https://twitter.com/FilmsYusuf" data-link="x" target="_blank" rel="noopener">X</a>
-        <a class="sml" href="https://calendly.com/yusufosaka/yusuf-meeting" data-link="calendly" data-act="ring" target="_blank" rel="noopener">Book a call</a>
-        <span class="st-gap"></span>
-        <button class="sml" data-act="desktop">Show desktop</button>
-      </div>
-    </div>
-  </nav>
+<!-- green mode layers (filled by app.js) -->
+<div class="green" id="green" aria-hidden="true" hidden></div>
 
-  <!-- taskbar -->
-  <nav class="taskbar" aria-label="Taskbar">
-    <button class="startorb" id="startOrb" data-act="start" aria-label="Start menu" aria-expanded="false">Y</button>
-    <div class="tasks" id="tasks"></div>
-    <div class="tray">
-      <span class="now" id="nowPlaying" hidden></span>
-      <button class="mute" id="mute" data-act="mute" aria-label="Sound on, turn off"><svg width="22" height="22" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 3h2v2h-2zM2 2h1v4h-1zM3 1h1v6h-1z" fill="#fff"/><path id="muteP" d="M5 2h1v1h-1zM6 3h1v2h-1zM5 5h1v1h-1z" fill="#9CF0FF"/></svg></button>
-      <span class="tclock" id="tclock"></span>
-    </div>
-  </nav>
-
-  <!-- cursor trail -->
-  <div class="trail" id="trail" aria-hidden="true"></div>
-
-  <!-- green mode layers (filled by app.js) -->
-  <div class="green" id="green" aria-hidden="true" hidden></div>
-
-  <!-- films / editing transition (filled by app.js) -->
-  <div class="trans" id="trans" aria-live="polite" hidden></div>
-
-  <!-- boot -->
-  <div class="bootscreen" aria-hidden="true"><span>YUSUF</span></div>
-</div>
+<!-- short fade before going to films / editing -->
+<div class="trans" id="trans" aria-live="polite" hidden><span id="transLabel"></span><button class="trans-back" data-act="cancel-go">cancel</button></div>
 </body>
 </html>
